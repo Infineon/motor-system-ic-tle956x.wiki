@@ -1,4 +1,3 @@
-# Library Details
 
 Regarding the functionality, the library can be split up in four main parts:
 

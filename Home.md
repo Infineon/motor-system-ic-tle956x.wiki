@@ -1,8 +1,6 @@
-# Home
+# Welcome to the TLE956x BLDC motor control wiki!
 
-Welcome to the **tle956x bldc motor control** wiki!
-
-This software enables the usage of Infineon BLDC shield TLE956X in embedded systems and applications. You can find all the related information in this wiki.
+This software enables the usage of Infineon BLDC shield TLE956x in embedded systems and applications. You can find all the related information in this wiki.
 
 <img src="images/BLDC_SHIELD_TLE956X.jpg" height="300px" title="BLDC SHIELD with TLE9563">
 

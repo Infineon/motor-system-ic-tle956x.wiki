@@ -1,4 +1,3 @@
-# Usage
 
 Start with the example sketch **TLE956x_BLDCM-control**.
 
@@ -120,9 +119,11 @@ if (Serial.available() > 0)
   }
 ```
 
+For example, if you press 'h', the function _StopBLDCM(brakemode)_ is called. As the name says, is stops the commutation and prohibits the use of _serveBLDCshield()_, where brakemode defines, wether the phases are left floating (_BRAKEMODE_PASSIVE_) or actively tied to ground (_BRAKEMODE_ACTIVE_).
+
 Last but not least, you may not forget to call the most important function, where all the magic happens: _serveBLDCshield()_
 
-Depending on the previously defined configuration, this function checks, if the Hall-sensor or BEMF-sensor state changed since the last time teh function was called and if so, it commutates the output phases. This means, this function needs to be called **as often as possible** and the time between calling this function must be **as short as possible**.
+Depending on the previously defined configuration, this function checks, if the Hall-sensor or BEMF-sensor state changed since the last time the function was called and if so, it commutates the output phases. This means, this function needs to be called **as often as possible** and the time between calling this function must be **as short as possible**.
 
 ```{ .cpp }
 MyMotor.serveBLDCshield();

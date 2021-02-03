@@ -1,5 +1,5 @@
 
-Start with the example sketch **TLE956x_BLDCM-control**.
+Start with the example sketch **TLE9563_BLDCM-control**.
 
 Here we go through each function and variable used in this sketch and show up other control possibilities.
 
@@ -10,7 +10,6 @@ Include the library and create an instance of the class **BLDCMcontrolIno**.
 ```{ .cpp }
 #include <Arduino.h>
 #include <BLDCM-control-ino.hpp>
-#include <SPI.h>
 
 uint16_t speed = 400;
 uint8_t direction = 0;
@@ -74,13 +73,13 @@ Finally, we can set our default speed and direction and start the BLDC motor.
 
 ```{ .cpp }
 MyMotor.setBLDCspeed(speed, direction);
-MyMotor.StartBLDCM();
+MyMotor.startBLDCM();
 ```
 
 Depending on your configuration above, the _speed_ - parameter will be interpreted as a percentage-value (a permil-value to be precise) or as a desired RPM-speed. _direction_ can be 0 or 1. A third argument _weakening range_ would be possible as well that can be 0 (default) or 1, but is only applicable if BLDC_HALL was selected.
 _weakening range_ uses a different commutation pattern, that let's the motor turn with its double speed but less torque.
 
-_StartBLDCM()_ applies an open-loop commutation to your motor and enables the usage of _serveBLDCshield()_ which actually commutates the motor.
+_startBLDCM()_ applies an open-loop commutation to your motor and enables the usage of _serveBLDCshield()_ which actually commutates the motor.
 
 ## 3. void loop()
 
@@ -90,7 +89,7 @@ You can directly extract, what affect it has, when you press which key.
 ```{ .cpp }
 if (Serial.available() > 0)
   {
-    uint8_t in = Serial.read();     // Adapt the speed with keyboard input in the serial monitor
+    uint8_t in = Serial.read();
     if(in == '+'){
        speed += 100;
        Serial.println(speed);}
@@ -110,20 +109,20 @@ if (Serial.available() > 0)
       weakening = 1;
       Serial.println("Field weakening enabled");}
     if(in == 'h'){
-      MyMotor.StopBLDCM(BRAKEMODE_PASSIVE);
+      MyMotor.stopBLDCM(BRAKEMODE_PASSIVE);
       Serial.println("Motor stopped");}
     if(in == 'g'){
-      MyMotor.StartBLDCM();
+      MyMotor.startBLDCM();
       Serial.println("Motor started");}
     MyMotor.setBLDCspeed(speed, direction, weakening);
   }
 ```
 
-For example, if you press 'h', the function _StopBLDCM(brakemode)_ is called. As the name says, is stops the commutation and prohibits the use of _serveBLDCshield()_, where brakemode defines, wether the phases are left floating (_BRAKEMODE_PASSIVE_) or actively tied to ground (_BRAKEMODE_ACTIVE_).
+For example, if you press 'h', the function _stopBLDCM(brakemode)_ is called. As the name says, is stops the commutation and prohibits the use of _serveBLDCshield()_, where brakemode defines, wether the phases are left floating (_BRAKEMODE_PASSIVE_) or actively tied to ground (_BRAKEMODE_ACTIVE_).
 
 Last but not least, you may not forget to call the most important function, where all the magic happens: _serveBLDCshield()_
 
-Depending on the previously defined configuration, this function checks, if the Hall-sensor or BEMF-sensor state changed since the last time the function was called and if so, it commutates the output phases. This means, this function needs to be called **as often as possible** and the time between calling this function must be **as short as possible**.
+Depending on the previously defined configuration, this function checks, if the hall-sensor or BEMF-sensor state changed since the last time the function was called and if so, it commutates the output phases. This means, this function needs to be called **as often as possible** and the time between calling this function must be **as short as possible**.
 
 ```{ .cpp }
 MyMotor.serveBLDCshield();

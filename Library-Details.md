@@ -9,7 +9,7 @@ Regarding the functionality, the library can be split up in four main parts:
 * RPM PI-regulator
 * related files: _/src/corelib/BLDCM-control.hpp, BLDCM-control.cpp_
 
-#### 2. TLE956x configuration
+#### 2. TLE9563 configuration
 
 * SPI configuration
 * interrupt modes

@@ -3,8 +3,8 @@ This library is designed for multiple platforms with Arduino/Genuino compatible 
 
 | Hardware platform| Type      |  SDK        | file marker | tested |
 |------------------|-----------|-------------|-------------|--------|
-| Arduino/Genuino  | UNO       | Arduini IDE | -ino        | yes    |
-|                  | MEGA 2560 | Arduini IDE | -ino        |        |
+| Arduino/Genuino  | UNO       | Arduino IDE | -ino        | yes    |
+|                  | MEGA 2560 | Arduino IDE | -ino        |        |
 
 ## TLE9563 BLDC motor control shield pinout
 

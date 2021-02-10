@@ -8,7 +8,7 @@ This library is designed for multiple platforms with Arduino/Genuino compatible 
 
 ## TLE9563 BLDC motor control shield pinout
 
-<img src="images/BLDC_Shield_TLE9563_Pinout.png" height="500px" title="BLDC SHIELD with TLE9563 pinout diagram">
+<img src="images/BLDC_Shield_TLE9563_Pinout.png" title="BLDC SHIELD with TLE9563 pinout diagram">
 
 ## Jumper settings
 

@@ -1,5 +1,3 @@
-# Welcome to the motor system IC wiki!
+Please find the [actual version of the wiki for the motor-system-ic-tle956x by clicking here.](https://motor-system-ic-tle956x.readthedocs.io/en/latest/index.html)
 
-This software enables the usage of Infineon's TLE956x motor system IC family in embedded systems and applications. You can find all the related information in this wiki.
-
-Currently the Library supports the usage of the BLDC Motor Control Shield and Evaluation Board with TLE9563-3QX.
+Alternatively jump directly to the [Getting Started with Arduino.](https://motor-system-ic-tle956x.readthedocs.io/en/latest/sw-frmwk/arduino/index.html)
